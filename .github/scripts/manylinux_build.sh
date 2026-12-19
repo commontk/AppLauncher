@@ -27,33 +27,16 @@ fi
 # Packages needed to link the static Qt xcb platform plugin and to run the
 # tests using Xvfb. See scripts/install-linux-deps.sh in qt-static-build.
 #
-# EPEL (needed for xcb-util-cursor-devel) mirrors are often unreachable or
-# mid-sync, so replace the EPEL repo configuration (preinstalled in the
-# manylinux image) with one using the primary server, and retry.
-if [[ ! -f /etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-8 ]]; then
-  dnf install -y --disablerepo='epel*' epel-release
-fi
-rm -f /etc/yum.repos.d/epel*.repo
-cat > /etc/yum.repos.d/epel.repo << 'EOF'
-[epel]
-name=Extra Packages for Enterprise Linux 8 - $basearch
-baseurl=https://dl.fedoraproject.org/pub/epel/8/Everything/$basearch/
-enabled=1
-gpgcheck=1
-gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-8
-EOF
-
+# No package is needed from EPEL, whose mirrors are often unreachable or
+# mid-sync, so do not use it (the manylinux image enables it).
 for attempt in 1 2 3; do
-  if dnf install -y --setopt=retries=10 \
-    fontconfig-devel \
-    freetype-devel \
+  if dnf install -y --setopt=retries=10 --disablerepo='epel*' \
     libX11-devel \
     libXext-devel \
     libXrender-devel \
     libxcb-devel \
     libxkbcommon-devel \
     libxkbcommon-x11-devel \
-    xcb-util-cursor-devel \
     xcb-util-devel \
     xcb-util-image-devel \
     xcb-util-keysyms-devel \

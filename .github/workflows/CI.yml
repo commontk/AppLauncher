@@ -11,7 +11,7 @@ on:
 env:
   # Static Qt builds published at https://github.com/commontk/qt-static-build.
   # When changing the Qt version, also update "qt_archive_basename" and "qt_archive_sha256" in each job.
-  qt_release_tag: qt-6.12.0-static
+  qt_release_tag: qt-6.12.1-static
 
 jobs:
   changes:
@@ -46,15 +46,15 @@ jobs:
         include:
           - arch: x86_64
             runner: windows-2022
-            qt_archive_sha256: 436c28b83a522de2c6a91e9b71bda5b3ec0706f252c0d8e4727b15b67c2db021
+            qt_archive_sha256: 3fee7e8b22a9938bab412dd16ca4f759ef660ea1cd605d010ba65e0b776aef55
             msvc_arch: amd64
           - arch: arm64
             runner: windows-11-arm
-            qt_archive_sha256: 66abe68fef7cfbda8b64a7c25b35714df4bb68fbc7797e23a3496822d03f4823
+            qt_archive_sha256: abce02346a794776a75af3009d298b9b099a625e44a67c1ce4b2892dd8cbcc39
             msvc_arch: arm64
     runs-on: ${{ matrix.runner }}
     env:
-      qt_archive_basename: qt-6.12.0-static-windows-msvc2022-${{ matrix.arch }}
+      qt_archive_basename: qt-6.12.1-static-windows-msvc2022-${{ matrix.arch }}
     name: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -112,15 +112,15 @@ jobs:
         include:
           - arch: x86_64
             runner: ubuntu-24.04
-            qt_archive_sha256: 4a9ff73f88292640056fe5a3c5ec13798cd07d40b77d232b2aa6a07c1e9ed7b3
+            qt_archive_sha256: 100095d5958b9676189b1f2711a496befa0dd9bd4d981bdbc60b0ed7fef4c18a
             image: quay.io/pypa/manylinux_2_28_x86_64
           - arch: arm64
             runner: ubuntu-24.04-arm
-            qt_archive_sha256: 0fa6a5c5e8a99455ac017bb943de945e8604184619c7d8ad70b70d389ca94bce
+            qt_archive_sha256: 93e3f4017635e9979394f21b26d57252d348b0edfa1630e99cbf8867a562fa4e
             image: quay.io/pypa/manylinux_2_28_aarch64
     runs-on: ${{ matrix.runner }}
     env:
-      qt_archive_basename: qt-6.12.0-static-manylinux_2_28-${{ matrix.arch }}
+      qt_archive_basename: qt-6.12.1-static-manylinux_2_28-${{ matrix.arch }}
     name: ${{ matrix.runner }} [manylinux_2_28]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -156,13 +156,13 @@ jobs:
         include:
           - arch: x86_64
             runner: macos-15-intel
-            qt_archive_sha256: 60421d033f5d56514ea8736dab8759c62b75f1c2f937780c0757febadc2754c8
+            qt_archive_sha256: 52f78b0bddc82a659f197ed0dff09ea4078d30f7699891923d01d057e37a83c6
           - arch: arm64
             runner: macos-15
-            qt_archive_sha256: ed796a0a49aaa69cf1d5cda0180d880666d0cabb6570bca387c4804dc6dc1d5b
+            qt_archive_sha256: a0be7c04fae15bd9b3d4ca158191e26d249a1e57ac95ad9618a9b10f4cf3c48f
     runs-on: ${{ matrix.runner }}
     env:
-      qt_archive_basename: qt-6.12.0-static-macos-${{ matrix.arch }}
+      qt_archive_basename: qt-6.12.1-static-macos-${{ matrix.arch }}
     name: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
