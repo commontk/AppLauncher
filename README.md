@@ -292,7 +292,7 @@ This system makes the launcher robust and self-contained — no manual backup or
 
 ## Building From Source
 
-To build CTKAppLauncher, you’ll need a C++ compiler, Qt 5.x, and CMake 3.16+.
+To build CTKAppLauncher, you’ll need a C++ compiler, Qt 5.x or Qt 6.x, and CMake 3.16+.
 
 Clone the repository:
 
@@ -319,6 +319,8 @@ cmake \
   -S CTKAppLauncher
 ```
 
+To build against Qt 6, add `-DQt6_DIR:PATH=<qt-dir>/lib/cmake/Qt6`. Qt 5 is used otherwise.
+
 Build the project:
 
 ```bash
@@ -335,6 +337,8 @@ ctest --test-dir CTKAppLauncher-build --build-config Release --output-on-failure
 >
 > To generate a standalone package, you need to **either** build Qt statically
 > or reuse the archives available at [commontk/qt-static-build](https://github.com/commontk/qt-static-build).
+> On Windows, these archives use the static MSVC runtime, so also add
+> `-DCMAKE_MSVC_RUNTIME_LIBRARY:STRING=MultiThreaded` when configuring.
 >
 > See the [CI workflow](.github/workflows/CI.yml) for build configuration details.
 

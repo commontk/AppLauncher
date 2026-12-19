@@ -73,6 +73,11 @@ done
 
 command -v ninja > /dev/null || pipx install ninja
 
+# The container runs as root, but the source checkout is owned by the user running the
+# container. Git refuses to work in such a repository, and the package name would get an
+# "unknown" version suffix instead of the commit hash.
+git config --global --add safe.directory "$(cd "${source_dir}" && pwd)"
+
 cmake \
   -G Ninja \
   -DQt6_DIR:PATH="${qt_dir}/lib/cmake/Qt6" \
