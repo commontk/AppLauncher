@@ -8,6 +8,7 @@
 #include <QProcessEnvironment>
 #include <QRegularExpression>
 #include <QTemporaryFile>
+#include <QThread>
 #include <QTimer>
 
 // CTK includes
@@ -116,10 +117,24 @@ void ctkAppLauncherPrivate::exit(int exitCode)
   // On macOS, Qt stops the native application event loop ([NSApp stop:]) when exiting, but
   // AppKit ignores this request during about a second after the application started running,
   // and Qt does not repeat it. If the launched application finishes within that time, the
-  // launcher would never exit. Repeat the request until the event loop returns; the timer is
-  // deleted with the application.
+  // launcher would never exit. Repeat the request until the event loop returns.
+  // Only do this while the event loop is running: before that, exit() has no effect (e.g., when
+  // configure() is called before exec()), and the timer would end a later event loop.
+  if (QThread::currentThread()->loopLevel() == 0)
+  {
+    return;
+  }
   QTimer* exitTimer = new QTimer(this->Application);
   connect(exitTimer, &QTimer::timeout, [exitCode]() { QCoreApplication::exit(exitCode); });
+  // Stop repeating the request when the event loop returns.
+  connect(this->Application,
+          &QCoreApplication::aboutToQuit,
+          exitTimer,
+          [exitTimer]()
+          {
+            exitTimer->stop();
+            exitTimer->deleteLater();
+          });
   exitTimer->start(100);
 #endif
 }
