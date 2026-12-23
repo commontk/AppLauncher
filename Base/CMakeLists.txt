@@ -55,6 +55,12 @@ ctkMacroBuildLib(
   LABEL ctkAppLauncher
   EXPORT_DIRECTIVE CTK_APPLAUNCHER_LIB_EXPORT
   )
+if(CTKAppLauncherLib_LIBRARY_TYPE STREQUAL "SHARED" AND NOT CTK_LIBRARY_PROPERTIES)
+  set_target_properties(CTKAppLauncherLib PROPERTIES
+    VERSION "${CTKAppLauncher_MAJOR_VERSION}.${CTKAppLauncher_MINOR_VERSION}.${CTKAppLauncher_BUILD_VERSION}"
+    SOVERSION "${CTKAppLauncher_MAJOR_VERSION}.${CTKAppLauncher_MINOR_VERSION}"
+    )
+endif()
 
 # Export targets for build tree
 set_property(GLOBAL APPEND PROPERTY CTKAppLauncherLib_TARGETS CTKAppLauncherLib)
