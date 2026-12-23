@@ -5,6 +5,8 @@
 #include <QObject>
 #include <QHash>
 
+#include "CTKAppLauncherLibExport.h"
+
 class ctkAppLauncherSettingsPrivate;
 
 ///
@@ -133,7 +135,7 @@ class ctkAppLauncherSettingsPrivate;
 /// qDebug() << appLauncherSettings.envVars().value("FOO");
 /// \endcode
 ///
-class ctkAppLauncherSettings : public QObject
+class CTK_APPLAUNCHER_LIB_EXPORT ctkAppLauncherSettings : public QObject
 {
   Q_OBJECT
 public:

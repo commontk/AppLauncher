@@ -40,16 +40,20 @@ set(KIT_target_libraries
   ${QT_LIBRARIES}
   )
 
+if (NOT DEFINED CTKAppLauncherLib_LIBRARY_TYPE)
+  set(CTKAppLauncherLib_LIBRARY_TYPE "STATIC")
+endif()
 ctkMacroBuildLib(
   NAME CTKAppLauncherLib
-  INCLUDE_DIRECTORIES ${KIT_include_directories}
+  INCLUDE_DIRECTORIES ${KIT_include_directories} ${CMAKE_CURRENT_BINARY_DIR}
   INSTALL_INCLUDE_DIRECTORIES "${CTK_INSTALL_INCLUDE_DIR}"
   SRCS ${KIT_SRCS}
   MOC_SRCS ${KIT_MOC_SRCS}
   TARGET_LIBRARIES ${KIT_target_libraries}
   RESOURCES ${KIT_resources}
-  LIBRARY_TYPE "STATIC"
+  LIBRARY_TYPE ${CTKAppLauncherLib_LIBRARY_TYPE}
   LABEL ctkAppLauncher
+  EXPORT_DIRECTIVE CTK_APPLAUNCHER_LIB_EXPORT
   )
 
 # Export targets for build tree
