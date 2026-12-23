@@ -2,6 +2,7 @@
 #define __ctkAppLauncherSettings_p_h
 
 // CTK includes
+#include "CTKAppLauncherLibExport.h"
 #include "ctkAppLauncherSettings.h"
 
 // Qt includes
@@ -14,7 +15,7 @@
 #include <QStringList>
 
 // --------------------------------------------------------------------------
-class ctkAppLauncherSettingsPrivate : public QObject
+class CTK_APPLAUNCHER_LIB_EXPORT ctkAppLauncherSettingsPrivate : public QObject
 {
   Q_OBJECT
   Q_DECLARE_PUBLIC(ctkAppLauncherSettings)

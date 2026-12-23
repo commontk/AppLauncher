@@ -62,13 +62,13 @@ macro(ctkMacroBuildLib)
 
   # --------------------------------------------------------------------------
   set(dynamicHeaders)
-  if(${prefix}_LIBRARY_TYPE STREQUAL "SHARED")
+  if(DEFINED ${prefix}_EXPORT_DIRECTIVE)
     set(MY_LIBRARY_EXPORT_DIRECTIVE ${${prefix}_EXPORT_DIRECTIVE})
     set(MY_EXPORT_HEADER_PREFIX ${${prefix}_NAME})
     set(MY_LIBNAME ${lib_name})
 
     configure_file(
-      ${CTK_SOURCE_DIR}/Libs/CTKExport.h.in
+      ${CTKAppLauncher_SOURCE_DIR}/CTKAppLauncherExport.h.in
       ${CMAKE_CURRENT_BINARY_DIR}/${MY_EXPORT_HEADER_PREFIX}Export.h
       )
     set(dynamicHeaders
@@ -118,6 +118,9 @@ macro(ctkMacroBuildLib)
     ${${prefix}_UI_CXX}
     ${${prefix}_QRC_SRCS}
     )
+  if(${prefix}_LIBRARY_TYPE STREQUAL "STATIC")
+    target_compile_definitions(${lib_name} PUBLIC ${lib_name}_STATIC)
+  endif()
 
   # Set labels associated with the target.
   set_target_properties(${lib_name} PROPERTIES LABELS ${${prefix}_LABEL})

@@ -5,6 +5,8 @@
 #include <QObject>
 #include <QProcessEnvironment>
 
+#include "CTKAppLauncherLibExport.h"
+
 class ctkAppLauncherEnvironmentPrivate;
 
 ///
@@ -21,7 +23,7 @@ class ctkAppLauncherEnvironmentPrivate;
 ///
 /// (*) expect the one named `APPLAUNCHER_LEVEL` or starting with `APPLAUNCHER_<level>_`.
 ///
-class ctkAppLauncherEnvironment : public QObject
+class CTK_APPLAUNCHER_LIB_EXPORT ctkAppLauncherEnvironment : public QObject
 {
   Q_OBJECT
 public:
